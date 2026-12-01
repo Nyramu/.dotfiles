@@ -110,6 +110,8 @@
           pngquant # pngquant is the best to drop below 1 MB
           wev
         ];
+
+        programs.gcc.enable = true;
       };
 
     nixos =
