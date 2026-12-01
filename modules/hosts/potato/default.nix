@@ -9,8 +9,9 @@
     audio = "pipewire";
 
     user = {
-      name = "arami";
-      description = "Arami";
+      name = "nyramu";
+      description = "Nyramu";
+      email = "nyramu@noreply.codeberg.org";
     };
     shell = "zsh";
 
