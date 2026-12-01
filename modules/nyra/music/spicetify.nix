@@ -50,6 +50,20 @@
               aiBandBlocker
             ];
           };
+
+          xdg.configFile."pipewire/pipewire-pulse.conf.d/99-spotify-block-volume.conf".text = ''
+            pulse.rules = [
+              {
+                matches = [
+                  { application.name = "~[Ss]potify.*" }
+                  { application.process.binary = "spotify" }
+                ]
+                actions = {
+                  quirks = [ block-sink-volume ]
+                }
+              }
+            ]
+          '';
         };
       };
   };
