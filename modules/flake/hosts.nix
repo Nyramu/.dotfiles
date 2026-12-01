@@ -40,10 +40,18 @@ let
 
         cpu = {
           vendor = mkOption {
-            type = types.enum [
-              "amd"
-              "intel"
-            ];
+            type = types.nullOr (
+              types.enum [
+                "amd"
+                "intel"
+              ]
+            );
+            default = null;
+          };
+          generic = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Ignores vendor option.";
           };
         };
 
@@ -72,6 +80,11 @@ let
               default = null;
             };
           };
+          generic = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Ignores vendor option.";
+          };
         };
 
         audio = mkOption {
@@ -92,7 +105,7 @@ let
           useDongleOnly = mkOption {
             type = types.bool;
             default = false;
-            description = "disables internal Bluetooth forcing to use an external controller";
+            description = "Disables internal Bluetooth, forcing to use an external controller";
           };
         };
 
@@ -241,13 +254,13 @@ in
             self.modules.nixos.nyra
 
             {
-              assertions = [
+              assertions = with host; [
                 {
-                  assertion = (host.cpu.vendor != null);
+                  assertion = (cpu.vendor != null || cpu.generic);
                   message = "You must specify your CPU.";
                 }
                 {
-                  assertion = (host.gpu.integrated.vendor != null || host.gpu.dedicated.vendor != null);
+                  assertion = (gpu.integrated.vendor != null || gpu.dedicated.vendor != null || gpu.generic);
                   message = "At least one GPU (integrated or dedicated) must be specified.";
                 }
               ];
