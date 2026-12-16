@@ -221,7 +221,7 @@ in
       inherit (config.flake) modules;
 
       baseHost = rec {
-        stateVersion = "26.11";
+        stateVersion = "27.05";
 
         nixos = {
           imports = with modules.nixos; [
