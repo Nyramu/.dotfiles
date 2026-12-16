@@ -36,6 +36,10 @@
 
             profiles.${user.name} = {
               isDefault = true;
+
+              pinsForce = true;
+              pinsForceAction = "demote";
+
               settings = {
                 # Sidebar and toolbar
                 "zen.tabs.show-newtab-vertical" = true;
@@ -82,19 +86,6 @@
                 "zen.view.window.scheme" = 0;
                 "zen.welcome-screen.seen" = true;
                 "zen.widget.linux.transparency" = false;
-              };
-              containersForce = true;
-              containers = {
-                Personal = {
-                  color = "purple";
-                  icon = "chill";
-                  id = 1;
-                };
-                Other = {
-                  color = "orange";
-                  icon = "circle";
-                  id = 3;
-                };
               };
             };
           };
