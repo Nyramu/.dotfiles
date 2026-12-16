@@ -79,6 +79,7 @@
 
                 # Other
                 "privacy.userContext.ui.colorize" = false;
+                "zen.little-window.urlbar-opens-new-window" = false;
                 "zen.theme.acrylic-elements" = true;
                 "zen.view.hide-window-controls" = false;
                 "zen.view.show-newtab-button-top" = false;
