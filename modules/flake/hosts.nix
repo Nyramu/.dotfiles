@@ -286,6 +286,7 @@ in
             };
 
             dotpkgs = self.packages.${host.system};
+            hmConfig = config.flake.homeConfigurations.${name}.config;
           };
         }
       ) config.hosts;
@@ -316,6 +317,7 @@ in
             };
 
             dotpkgs = self.packages.${host.system};
+            osConfig = config.flake.nixosConfigurations.${name}.config;
           };
         }
       ) config.hosts;
