@@ -5,8 +5,8 @@
   ...
 }:
 {
-  flake.modules.nixos = {
-    gaming.imports = [ self.modules.nixos.eden ];
+  flake.modules.homeManager = {
+    gaming.imports = [ self.modules.homeManager.eden ];
 
     eden =
       {
@@ -22,7 +22,7 @@
       in
       {
         imports = [
-          inputs.eden.nixosModules.default
+          inputs.eden.homeModules.default
         ];
 
         options.nyra.gaming.eden = {
@@ -35,7 +35,7 @@
             package = if (host.name == "main") then edenPkgs.zen4 else edenPkgs.default;
           };
 
-          environment.systemPackages = [ pkgs.nsz ];
+          home.packages = [ pkgs.nsz ];
         };
       };
   };
