@@ -64,6 +64,8 @@
               };
             };
 
+            dictation.enabled = false;
+
             media = {
               enabled = false;
               entrypoints = {
