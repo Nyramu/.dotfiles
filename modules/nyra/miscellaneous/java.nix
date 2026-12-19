@@ -19,7 +19,7 @@
           enable = lib.mkEnableOption "Java";
           package = lib.mkOption {
             type = lib.types.package;
-            default = pkgs.openjdk25;
+            default = pkgs.openjdk27;
             description = "Which Java package to use";
           };
         };
