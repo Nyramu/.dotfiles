@@ -5,8 +5,8 @@
   ...
 }:
 {
-  flake.modules.nixos = {
-    gaming.imports = [ self.modules.nixos.cemu ];
+  flake.modules.homeManager = {
+    gaming.imports = [ self.modules.homeManager.cemu ];
 
     cemu =
       {
@@ -32,7 +32,7 @@
         };
 
         config = lib.mkIf (cfg.enable) {
-          environment.systemPackages = [ cfg.package ] ++ lib.optional (cfg.ukmm.enable) pkgs.ukmm;
+          home.packages = [ cfg.package ] ++ lib.optional (cfg.ukmm.enable) pkgs.ukmm;
         };
       };
   };
