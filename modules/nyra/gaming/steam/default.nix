@@ -5,27 +5,33 @@
   ...
 }:
 {
+  flake.modules.homeManager = {
+    gaming.imports = [ self.modules.homeManager.steam ];
+
+    steam = {
+      options.nyra.gaming.steam = {
+        enable = lib.mkEnableOption "Steam";
+      };
+    };
+  };
+
   flake.modules.nixos = {
     gaming.imports = [ self.modules.nixos.steam ];
 
     steam =
       {
-        config,
+        hmConfig,
         pkgs,
         host,
         ...
       }:
 
       let
-        cfg = config.nyra.gaming.steam;
+        cfg = hmConfig.nyra.gaming.steam;
         proton = inputs.chaotic.packages.${host.system}.proton-ge-bin_edge or pkgs.proton-ge-bin;
       in
       {
-        imports = [ inputs.steam-config.nixosModules.default ];
-
-        options.nyra.gaming.steam = {
-          enable = lib.mkEnableOption "Steam";
-        };
+        imports = lib.optionals (cfg.enable) [ inputs.steam-config.nixosModules.default ];
 
         config = lib.mkIf (cfg.enable) {
           boot.kernelModules = [ "ntsync" ];
@@ -38,7 +44,7 @@
               displayRatesAsBits = false;
             };
             gamescopeSession = {
-              enable = config.nyra.gaming.gamescope.enable;
+              enable = hmConfig.nyra.gaming.gamescope.enable;
             };
             protontricks.enable = true;
             extest.enable = true;

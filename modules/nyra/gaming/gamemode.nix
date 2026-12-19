@@ -1,19 +1,25 @@
 { self, lib, ... }:
 {
+  flake.modules.homeManager = {
+    gaming.imports = [ self.modules.homeManager.gamemode ];
+    
+    gamemode = {
+      options.nyra.gaming.gamemode = {
+        enable = lib.mkEnableOption "Gamemode";
+      };
+    };
+  };
+
   flake.modules.nixos = {
     gaming.imports = [ self.modules.nixos.gamemode ];
 
     gamemode =
-      { config, user, ... }:
+      { hmConfig, user, ... }:
 
       let
-        cfg = config.nyra.gaming.gamemode;
+        cfg = hmConfig.nyra.gaming.gamemode;
       in
       {
-        options.nyra.gaming.gamemode = {
-          enable = lib.mkEnableOption "Gamemode";
-        };
-
         config = lib.mkIf (cfg.enable) {
           programs.gamemode = {
             enable = true;

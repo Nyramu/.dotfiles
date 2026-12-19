@@ -88,22 +88,10 @@
     layers.imports = [ self.modules.nixos.vicinae ];
 
     vicinae =
-      {
-        config,
-        nyralib,
-        host,
-        ...
-      }:
+      { hmConfig, host, ... }:
 
-      let
-        cfg = config.nyra.layers.vicinae;
-      in
       {
-        options.nyra.layers.vicinae = {
-          enable = nyralib.mkEnabledOption "Vicinae";
-        };
-
-        config = lib.mkIf (cfg.enable) {
+        config = lib.mkIf (hmConfig.nyra.layers.vicinae.enable) {
           # Implement Vicinae nixosModule directly to permit management
           # via nyra options
           security.wrappers.vicinae-input-server = {

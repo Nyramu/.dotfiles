@@ -140,22 +140,14 @@
 
     hyprland =
       {
-        config,
-        nyralib,
+        hmConfig,
         pkgs,
         wayland,
         ...
       }:
 
-      let
-        cfg = config.nyra.desktops.hyprland;
-      in
       {
-        options.nyra.desktops.hyprland = {
-          enable = nyralib.mkDefaultDependentOption "Hyprland" "nyra.desktops.default" "hyprland";
-        };
-
-        config = lib.mkIf (cfg.enable) {
+        config = lib.mkIf (hmConfig.nyra.desktops.hyprland.enable) {
           programs.hyprland = {
             enable = true;
             package = pkgs.hyprland;

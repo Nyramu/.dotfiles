@@ -17,17 +17,10 @@
       };
 
     nixos.desktops =
-      { config, nyralib, ... }:
+      { hmConfig, ... }:
 
-      let
-        desktop = config.nyra.desktops.default;
-      in
       {
-        options.nyra.desktops.default = nyralib.mkDefaultOption "DE or WM" ./.;
-
-        config = {
-          services.displayManager.defaultSession = lib.mkDefault desktop;
-        };
+        services.displayManager.defaultSession = lib.mkDefault hmConfig.nyra.desktops.default;
       };
   };
 }

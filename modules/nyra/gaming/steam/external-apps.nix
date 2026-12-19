@@ -4,10 +4,10 @@
     gaming.imports = [ self.modules.nixos.steam ];
 
     steam =
-      { config, pkgs, ... }:
+      { hmConfig, pkgs, ... }:
 
       let
-        cfg = config.nyra.gaming;
+        cfg = hmConfig.nyra.gaming;
       in
       {
         programs.steam.config.nonSteamApps = {

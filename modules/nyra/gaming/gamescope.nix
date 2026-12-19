@@ -1,19 +1,30 @@
 { self, lib, ... }:
 {
+  flake.modules.homeManager = {
+    gaming.imports = [ self.modules.homeManager.gamescope ];
+
+    gamescope = {
+      options.nyra.gaming.gamescope = {
+        enable = lib.mkEnableOption "GameScope";
+      };
+    };
+  };
+
   flake.modules.nixos = {
     gaming.imports = [ self.modules.nixos.gamescope ];
 
     gamescope =
-      { config, wayland, ... }:
+      {
+        hmConfig,
+        config,
+        wayland,
+        ...
+      }:
 
       let
-        cfg = config.nyra.gaming.gamescope;
+        cfg = hmConfig.nyra.gaming.gamescope;
       in
       {
-        options.nyra.gaming.gamescope = {
-          enable = lib.mkEnableOption "GameScope";
-        };
-
         config = lib.mkIf (cfg.enable) {
           programs.gamescope = {
             enable = true;
@@ -31,7 +42,7 @@
 
           assertions = [
             {
-              assertion = config.nyra.gaming.steam.enable;
+              assertion = hmConfig.nyra.gaming.steam.enable;
               message = "You cannot enable GameScope without enabling Steam.";
             }
           ];
