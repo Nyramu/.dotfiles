@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   flake.modules.homeManager.hyprland =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
 
     let
       workspaces = map toString (lib.range 0 9);
