@@ -33,7 +33,7 @@
     theme = "rain";
 
     home =
-      { pkgs, ... }:
+      { pkgs, user, ... }:
       {
         nyra.desktops = {
           default = "hyprland";
@@ -82,7 +82,16 @@
         };
 
         nyra.gaming = {
-          minecraft.enable = true;
+          steam.enable = true;
+          eden.enable = true;
+          cemu = {
+            enable = true;
+            ukmm.enable = true;
+          };
+          # minecraft.enable = true;
+          gamemode.enable = true;
+          gamescope.enable = true;
+          lsfg.enable = true;
         };
 
         nyra.miscellaneous = {
@@ -95,6 +104,8 @@
             logo = "burrito-ascii";
           };
         };
+
+        nyra.services.hypridle.enable = false;
 
         home.packages = with pkgs; [
           qbittorrent
@@ -112,33 +123,28 @@
         ];
 
         programs.gcc.enable = true;
+
+        sops.secrets = {
+          "ssh/priv".path = "/home/${user.name}/.ssh/id_ed25519";
+          "ssh/pub".path = "/home/${user.name}/.ssh/id_ed25519.pub";
+        };
       };
 
     nixos =
       { pkgs, ... }:
 
       {
-        nyra.desktops.default = "hyprland";
-
-        nyra.gaming = {
-          steam.enable = true;
-          eden.enable = true;
-          cemu = {
-            enable = true;
-            ukmm.enable = true;
-          };
-          gamemode.enable = true;
-          gamescope.enable = true;
-          lsfg.enable = true;
-        };
-
         nyra.miscellaneous = {
           bashmount.enable = true;
         };
 
+        environment.systemPackages = with pkgs; [
+          unsloth-desktop
+        ];
+
         # Enable fingerprints support, register one running
         # fprintd-enroll <user>
-        nyra.services.fingerprint.enable = true;
+        nyra.services.fprint.enable = true;
 
         # Use CachyOS latest Zen4 LTO kernel.
         boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
