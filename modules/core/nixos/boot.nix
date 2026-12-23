@@ -9,7 +9,10 @@
       {
         boot = {
           loader = {
-            systemd-boot.enable = lib.mkDefault true;
+            systemd-boot = {
+              enable = lib.mkDefault true;
+              bootCounting.enable = lib.mkDefault true;
+            };
             efi.canTouchEfiVariables = lib.mkDefault true;
           };
           supportedFilesystems = [ "ntfs" ];
