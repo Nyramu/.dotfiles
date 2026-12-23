@@ -13,6 +13,7 @@
           nixfmt
           curl
           util-linux
+          btrfs-progs
           zoxide
           usbutils
         ];
