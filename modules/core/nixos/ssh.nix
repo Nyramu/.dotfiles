@@ -5,6 +5,10 @@
 
     ssh = {
       services.openssh.enable = true;
+
+      preservation.preserveAt."/persistent" = {
+        directories = [ "/etc/ssh" ];
+      };
     };
   };
 }

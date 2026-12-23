@@ -56,6 +56,10 @@
 
           hardware.steam-hardware.enable = true;
           hardware.xpadneo.enable = true;
+
+          preservation.preserveAt."/persistent" = {
+            directories = [ "/var/lib/steam-config-nix" ];
+          };
         };
       };
   };

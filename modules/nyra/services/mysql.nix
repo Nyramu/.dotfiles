@@ -19,6 +19,10 @@
             enable = true;
             package = pkgs.mariadb;
           };
+
+          preservation.preserveAt."/persistent" = {
+            directories = [ "/var/lib/mysql" ];
+          };
         };
       };
   };

@@ -12,6 +12,10 @@
           autoNumlock = true;
           wayland.enable = lib.mkForce wayland.enable;
         };
+
+        preservation.preserveAt."/persistent" = {
+          directories = [ "/var/lib/sddm" ];
+        };
       };
   };
 }

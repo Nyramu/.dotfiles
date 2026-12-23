@@ -61,6 +61,10 @@
               '';
             })
           ];
+
+          preservation.preserveAt."/persistent" = {
+            directories = [ "/var/lib/fprint" ];
+          };
         };
       };
   };

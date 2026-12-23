@@ -11,6 +11,13 @@
           hostName = host.name;
           networkmanager.enable = true;
         };
+
+        preservation.preserveAt."/persistent" = {
+          directories = [
+            "/etc/NetworkManager/system-connections"
+            "/var/lib/NetworkManager"
+          ];
+        };
       };
   };
 }

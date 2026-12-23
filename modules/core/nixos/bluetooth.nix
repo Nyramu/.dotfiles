@@ -43,6 +43,10 @@
             blueman
             bluetuith
           ];
+
+          preservation.preserveAt."/persistent" = {
+            directories = [ "/var/lib/bluetooth" ];
+          };
         };
       };
   };
