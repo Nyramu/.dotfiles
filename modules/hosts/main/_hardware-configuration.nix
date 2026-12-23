@@ -4,7 +4,6 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
 }:
@@ -22,21 +21,11 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/ec578efe-06fb-45c8-92c5-f70917258bbb";
-    fsType = "ext4";
+  boot.zswap = {
+    enable = true;
+    compressor = "zstd";
+    maxPoolPercent = 20;
   };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/831E-17B7";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
-
-  swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
   # (the default) this is the recommended approach. When using systemd-networkd it's
