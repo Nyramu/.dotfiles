@@ -40,6 +40,8 @@
               pinsForce = true;
               pinsForceAction = "demote";
 
+              spaceRouting.defaultExternalRoute = "most-recent-space";
+
               settings = {
                 # Sidebar and toolbar
                 "zen.tabs.show-newtab-vertical" = true;
