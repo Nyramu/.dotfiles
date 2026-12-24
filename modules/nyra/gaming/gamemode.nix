@@ -2,7 +2,7 @@
 {
   flake.modules.homeManager = {
     gaming.imports = [ self.modules.homeManager.gamemode ];
-    
+
     gamemode = {
       options.nyra.gaming.gamemode = {
         enable = lib.mkEnableOption "Gamemode";
