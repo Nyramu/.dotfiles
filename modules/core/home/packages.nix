@@ -1,16 +1,13 @@
-{ self, config, ... }:
+{ self, ... }:
 {
   flake.modules.homeManager = {
     core.imports = [ self.modules.homeManager.packages ];
 
     packages =
-      { host, ... }:
+      { dotpkgs, ... }:
 
-      let
-        flakePkgs = config.flake.packages.${host.system};
-      in
       {
-        home.packages = with flakePkgs; [
+        home.packages = with dotpkgs; [
           nyra
           screen-shot
           screen-record
