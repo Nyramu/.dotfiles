@@ -93,10 +93,7 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    ndg = {
-      url = "github:feel-co/ndg";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    ndg.url = "github:feel-co/ndg/v2.10.2";
   };
 
   outputs =
