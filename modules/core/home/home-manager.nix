@@ -11,8 +11,6 @@
           homeDirectory = "/home/${user.name}";
         };
         news.display = "silent";
-
-        programs.home-manager.enable = true;
       };
   };
 }

@@ -31,7 +31,7 @@
         proton = inputs.chaotic.packages.${host.system}.proton-ge-bin_edge or pkgs.proton-ge-bin;
       in
       {
-        imports = lib.optionals (cfg.enable) [ inputs.steam-config.nixosModules.default ];
+        imports = [ inputs.steam-config.nixosModules.default ];
 
         config = lib.mkIf (cfg.enable) {
           boot.kernelModules = [ "ntsync" ];

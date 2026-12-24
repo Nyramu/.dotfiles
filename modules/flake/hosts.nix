@@ -224,16 +224,15 @@ in
         stateVersion = "27.05";
 
         nixos = {
-          imports = with modules.nixos; [
-            core
+          imports = [
+            modules.nixos.core
+            inputs.home-manager.nixosModules.home-manager
           ];
           system.stateVersion = mkDefault stateVersion;
         };
 
         home = {
-          imports = with modules.homeManager; [
-            core
-          ];
+          imports = [ modules.homeManager.core ];
           home.stateVersion = mkDefault stateVersion;
         };
       };
@@ -245,6 +244,24 @@ in
     {
       flake.nixosConfigurations = mapAttrs (
         name: host:
+        let
+          commonArgs = {
+            inherit (host)
+              theme
+              audio
+              shell
+              user
+              localization
+              performance
+              wayland
+              ;
+            host = {
+              inherit name;
+              inherit (host) system;
+            };
+            dotpkgs = self.packages.${host.system};
+          };
+        in
         inputs.nixpkgs.lib.nixosSystem {
           modules = [
             baseHost.nixos
@@ -252,6 +269,27 @@ in
             "${self.outPath}/modules/hosts/${name}/_hardware-configuration.nix"
             nyralib
             self.modules.nixos.nyra
+
+            (
+              { config, ... }:
+              {
+                _module.args.hmConfig = config.home-manager.users.${host.user.name};
+
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  extraSpecialArgs = commonArgs;
+                  sharedModules = [
+                    nyralib
+                    self.modules.homeManager.nyra
+                  ];
+                  users.${host.user.name}.imports = [
+                    baseHost.home
+                    host.home
+                  ];
+                };
+              }
+            )
 
             {
               assertions = with host; [
@@ -266,58 +304,13 @@ in
               ];
             }
           ];
-          specialArgs = {
+          specialArgs = commonArgs // {
             inherit (host)
-              theme
               boot
-              audio
               bluetooth
               cpu
               gpu
-              shell
-              user
-              localization
-              performance
-              wayland
               ;
-            host = {
-              inherit name;
-              inherit (host) system;
-            };
-
-            dotpkgs = self.packages.${host.system};
-            hmConfig = config.flake.homeConfigurations.${name}.config;
-          };
-        }
-      ) config.hosts;
-
-      flake.homeConfigurations = mapAttrs (
-        name: host:
-        inputs.home-manager.lib.homeManagerConfiguration {
-          pkgs = import inputs.nixpkgs { system = host.system; };
-          modules = [
-            baseHost.home
-            host.home
-            nyralib
-            self.modules.homeManager.nyra
-          ];
-          extraSpecialArgs = {
-            inherit (host)
-              theme
-              audio
-              shell
-              user
-              localization
-              performance
-              wayland
-              ;
-            host = {
-              inherit name;
-              inherit (host) system;
-            };
-
-            dotpkgs = self.packages.${host.system};
-            osConfig = config.flake.nixosConfigurations.${name}.config;
           };
         }
       ) config.hosts;

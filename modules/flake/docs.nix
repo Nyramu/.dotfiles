@@ -36,7 +36,9 @@
         transformOptions = mkTransform;
       };
       hmOptions = pkgs.nixosOptionsDoc {
-        options = filterNyra self.homeConfigurations.main.options;
+        options = filterNyra (
+          self.nixosConfigurations.main.options.home-manager.users.type.nestedTypes.elemType.getSubOptions [ ]
+        );
         warningsAreErrors = false;
         transformOptions = mkTransform;
       };
