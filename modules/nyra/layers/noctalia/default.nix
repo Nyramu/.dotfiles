@@ -31,7 +31,21 @@
           programs.noctalia = {
             enable = true;
             systemd.enable = true;
-            settings = {
+          };
+
+          hyprnix.settings = lib.mkIf (config.nyra.desktops.hyprland.enable) {
+            bind = {
+              # Restart Noctalia
+              "SUPER + SHIFT + W".dispatcher.exec_cmd = "systemctl --user restart noctalia.service";
+            };
+
+            layer_rule = {
+              "noctalia-blur" = {
+                blur = true;
+                blur_popups = true;
+                ignore_alpha = 0;
+                match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
+              };
             };
           };
         };

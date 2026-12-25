@@ -1,0 +1,73 @@
+{
+  flake.modules.homeManager = {
+    noctalia = { config, ... }: {
+      programs.noctalia = {
+        settings = {
+          bar.default = {
+            background_opacity = config.stylix.opacity.desktop;
+            center = [ "media" ];
+            color = "primary";
+            end = [
+              "cpu"
+              "volume"
+              "network"
+              "bluetooth"
+              "clock"
+            ];
+            font_weight = 400;
+            icon_color = "secondary";
+            margin_ends = 0;
+            padding = 20;
+            radius = 0;
+            scale = 1.5;
+            start = [
+              "battery"
+              "workspaces"
+              "tray"
+              "privacy"
+            ];
+            thickness = 50;
+            widget_spacing = 10;
+          };
+
+          widget = {
+            audio_visualizer.color_1 = "on_secondary_container";
+            clock = {
+              color = "on_secondary_container";
+              format = "{:%T}";
+            };
+            cpu = {
+              stat = "cpu_temp";
+              visualization = "none";
+            };
+            media = {
+              art_size = 20;
+              hide_artist = true;
+              hide_when_no_media = true;
+              max_length = 400;
+              rotate_album_art = true;
+              title_scroll = "on_hover";
+            };
+            privacy = {
+              active_color = "on_secondary_container";
+              hide_inactive = true;
+              icon_spacing = 6;
+              inactive_color = "surface_container_high";
+            };
+            tray = {
+              hidden = [ "vicinae" ];
+              icon_type = "desktop";
+              match_adjacent_spacing = true;
+              peek = true;
+              pinned = [
+                "spotify"
+                "telegramdesktop"
+              ];
+            };
+            workspaces.empty_color = "primary_container";
+          };
+        };
+      };
+    };
+  };
+}
