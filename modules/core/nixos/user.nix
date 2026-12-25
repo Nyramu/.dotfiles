@@ -5,23 +5,25 @@
 
     user =
       {
+        config,
         user,
         shell,
         pkgs,
         ...
       }:
       {
-        users = {
-          users.${user.name} = {
-            isNormalUser = true;
-            description = "${user.description}";
-            extraGroups = [
-              "wheel"
-            ];
-          };
+        users.users.${user.name} = {
+          isNormalUser = true;
+          description = "${user.description}";
+          extraGroups = [ "wheel" ];
 
-          defaultUserShell = pkgs.${shell};
+          hashedPasswordFile = config.sops.secrets."user/password".path;
         };
+
+        users.mutableUsers = false;
+        users.defaultUserShell = pkgs.${shell};
+
+        sops.secrets."user/password".neededForUsers = true;
 
         programs.${shell}.enable = true;
       };
