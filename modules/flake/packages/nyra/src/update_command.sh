@@ -1,1 +1,1 @@
-nix flake update --flake ~/.dotfiles --show-trace
+nix flake update --flake ~/.dotfiles --show-trace --accept-flake-config
