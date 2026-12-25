@@ -85,10 +85,10 @@
           steam.enable = true;
           eden.enable = true;
           cemu = {
-            enable = true;
-            ukmm.enable = true;
+            # enable = true;
+            # ukmm.enable = true;
           };
-          # minecraft.enable = true;
+          minecraft.enable = true;
           gamemode.enable = true;
           gamescope.enable = true;
           lsfg.enable = true;
