@@ -30,8 +30,6 @@
     in
     {
       hyprnix.settings.bind = {
-        "SUPER + S".dispatcher.exec_cmd = "steam";
-
         # Screen Capture
         ## Press to start recording, then press again to stop and save
         F9.dispatcher.exec_cmd = "screen-record"; # Max quality, 60 fps

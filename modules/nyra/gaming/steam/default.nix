@@ -8,11 +8,25 @@
   flake.modules.homeManager = {
     gaming.imports = [ self.modules.homeManager.steam ];
 
-    steam = {
-      options.nyra.gaming.steam = {
-        enable = lib.mkEnableOption "Steam";
+    steam =
+      { config, ... }:
+
+      let
+        cfg = config.nyra.gaming.steam;
+      in
+      {
+        options.nyra.gaming.steam = {
+          enable = lib.mkEnableOption "Steam";
+        };
+
+        config = lib.mkIf (cfg.enable) {
+          hyprnix.settings = lib.mkIf (config.nyra.desktops.hyprland.enable) {
+            bind = {
+              "SUPER + S".dispatcher.exec_cmd = "steam";
+            };
+          };
+        };
       };
-    };
   };
 
   flake.modules.nixos = {
