@@ -31,9 +31,20 @@
           ukmm.enable = lib.mkEnableOption "UKMM (BoTW Mod Manager)";
         };
 
-        config = lib.mkIf (cfg.enable) {
-          home.packages = [ cfg.package ] ++ lib.optional (cfg.ukmm.enable) pkgs.ukmm;
-        };
+        config = lib.mkMerge [
+          (lib.mkIf cfg.enable {
+            home.packages = [ cfg.package ] ++ lib.optional (cfg.ukmm.enable) pkgs.ukmm;
+          })
+
+          {
+            assertions = [
+              {
+                assertion = cfg.ukmm.enable -> cfg.enable;
+                message = "You cannot enable UKMM without enabling Cemu first.";
+              }
+            ];
+          }
+        ];
       };
   };
 }
