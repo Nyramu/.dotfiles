@@ -71,7 +71,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/cdfa1b03f278543d7ba4a96d3a8b232ddff902e6";
 
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
