@@ -8,6 +8,7 @@
             center = [ "media" ];
             color = "primary";
             end = [
+              "updates"
               "cpu"
               "volume"
               "network"
@@ -28,6 +29,12 @@
             ];
             thickness = 50;
             widget_spacing = 10;
+
+            dead_zone.actions = {
+              middle = "color-pick";
+              scroll_down = "workspace-switch next";
+              scroll_up = "workspace-switch prev";
+            };
           };
 
           widget = {
@@ -42,7 +49,7 @@
             };
             media = {
               art_size = 20;
-              hide_artist = true;
+              hide_artist = false;
               hide_when_no_media = true;
               max_length = 400;
               rotate_album_art = true;
@@ -63,6 +70,10 @@
                 "spotify"
                 "telegramdesktop"
               ];
+            };
+            updates = {
+              glyph = "snowflake";
+              type = "dmopp/nixos-updates:updates";
             };
             workspaces.empty_color = "primary_container";
           };

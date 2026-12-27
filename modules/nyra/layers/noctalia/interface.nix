@@ -13,7 +13,6 @@
           control_center = {
             hidden_tabs = [
               "media"
-              "audio"
               "monitor"
               "system"
               "power"
@@ -31,7 +30,10 @@
             ];
           };
 
-          notification.newest_on_edge = true;
+          notification = {
+            enable_daemon = false;
+            newest_on_edge = true;
+          };
           osd = {
             hide_delay_ms = 700;
             kinds = {
