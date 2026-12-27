@@ -122,6 +122,7 @@
           wev
         ];
 
+        programs.vscode.enable = true;
         programs.gcc.enable = true;
 
         sops.secrets = {
@@ -148,6 +149,9 @@
 
         # Use CachyOS latest Zen4 LTO kernel.
         boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+
+        # iGPU can take up to 20 GB of shared memory (default: 15.3 GB)
+        boot.kernelParams = [ "ttm.pages_limit=5242880" ];
 
         # Fix for Copilot button on Dell Inspiron
         services.keyd = {
