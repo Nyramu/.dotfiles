@@ -60,6 +60,7 @@
               hide_inactive = true;
               icon_spacing = 6;
               inactive_color = "surface_container_high";
+              scale = 0.90;
             };
             tray = {
               hidden = [ "vicinae" ];
@@ -74,6 +75,7 @@
             updates = {
               glyph = "snowflake";
               type = "dmopp/nixos-updates:updates";
+              highlight_color = "on_secondary_container";
             };
             workspaces.empty_color = "primary_container";
           };
