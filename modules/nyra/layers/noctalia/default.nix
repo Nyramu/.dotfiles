@@ -1,7 +1,6 @@
 {
   self,
   inputs,
-  lib,
   ...
 }:
 {
@@ -12,6 +11,7 @@
       {
         config,
         nyralib,
+        lib,
         ...
       }:
 
@@ -32,6 +32,13 @@
             enable = true;
             systemd.enable = true;
           };
+
+          # Noctalia state has priority on config, so it must be reset
+          home.activation.resetNoctaliaState =
+            lib.hm.dag.entryBetween [ "reloadSystemd" ] [ "writeBoundary" ]
+              ''
+                run rm -f "${config.xdg.stateHome}/noctalia/settings.toml"
+              '';
 
           hyprnix.settings = lib.mkIf (config.nyra.desktops.hyprland.enable) {
             bind = {
