@@ -50,7 +50,7 @@
               "noctalia-blur" = {
                 blur = true;
                 blur_popups = true;
-                ignore_alpha = 0;
+                ignore_alpha = 0.5;
                 match.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$";
               };
             };

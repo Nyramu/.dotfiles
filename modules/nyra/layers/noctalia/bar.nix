@@ -54,6 +54,10 @@
               max_length = 400;
               rotate_album_art = true;
               title_scroll = "on_hover";
+              actions = {
+                scroll_down = "media next";
+                scroll_up = "media previous";
+              };
             };
             privacy = {
               active_color = "on_secondary_container";
