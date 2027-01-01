@@ -35,7 +35,8 @@
               search_files_in_root = true;
               wrap_navigation = true;
               escape_key_behavior = "navigate_back";
-              tray.enabled = true;
+              tray.enabled = false;
+              updates.show_notice = false;
               launcher_window = {
                 layer_shell = {
                   enabled = true;
