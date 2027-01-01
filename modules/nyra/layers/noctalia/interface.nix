@@ -19,7 +19,7 @@
               "calendar"
               "screen-time"
             ];
-            media.show_visualizer = false;
+            media.show_visualizer = true;
             shortcuts = [
               {
                 type = "wifi";
